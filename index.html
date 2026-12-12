@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Захар — Разработка Telegram-ботов и AI-менеджеров</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #222d40;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      background: linear-gradient(145deg, #141c2b, #0f1520);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 28px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.2; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); max-width: 640px; margin: 0 auto 24px; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    h2 { font-size: 22px; margin: 32px 0 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .card p, .card li { color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; margin-bottom: 16px; }
+    .card li { margin-bottom: 6px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Python • Telegram Bot API • Gemini AI • SQLite</div>
+      <h1>Telegram-боты и AI-менеджеры для бизнеса под ключ</h1>
+      <p class="subtitle">
+        Автоматизирую приём заявок, консультации 24/7 через искусственный интеллект и выгрузку клиентов в Excel. Работаю по Кривому Рогу и всей Украине, запуск за 2–3 дня.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://t.me/zahar_bots_dev" target="_blank">Заказать бота (@zahar_bots_dev)</a>
+        <a class="btn btn-secondary" href="https://t.me/kr_auto_demo_2026_bot" target="_blank">Живое демо (@kr_auto_demo_2026_bot)</a>
+        <a class="btn btn-secondary" href="https://t.me/kr_bots_dev" target="_blank">Канал с кейсами</a>
+      </div>
+    </header>
+
+    <h2>Тарифы и сроки</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Срок: 2 дня</span>
+          <h3>Базовый бот заявок</h3>
+          <div class="price">2 000 грн</div>
+          <ul>
+            <li>Интерактивное меню услуг и прайса</li>
+            <li>Сбор заявок в 2 шага</li>
+            <li>Передача номера телефона в 1 клик</li>
+            <li>Мгновенные уведомления менеджеру</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Срок: 2–3 дня</span>
+          <h3>Бот + Mini-CRM</h3>
+          <div class="price">2 500 грн</div>
+          <ul>
+            <li>Всё из базового тарифа</li>
+            <li>Сохранение заявок в базу SQLite</li>
+            <li>Статусы «В работе» / «Выполнено»</li>
+            <li>Статистика /stats и экспорт в Excel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Срок: 3 дня</span>
+          <h3>Бот + AI-менеджер</h3>
+          <div class="price">3 500 грн</div>
+          <ul>
+            <li>Всё из тарифа Mini-CRM</li>
+            <li>AI-консультант 24/7 на базе Gemini</li>
+            <li>Ответы строго по вашему прайсу</li>
+            <li>Калькулятор цен по курсу НБУ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>Реализованные кейсы</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Кейс #1–#2</span>
+          <h3>Бот для автосервиса + Mini-CRM</h3>
+          <p>Автоматический приём заявок на ремонт, передача номера в 1 клик, управление статусами прямо в Telegram и выгрузка базы в Excel одной командой.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Кейс #3–#4</span>
+          <h3>Мульти-нишевый AI-менеджер</h3>
+          <p>Бот с искусственным интеллектом Gemini на 4 сферы (СТО, стоматология, ремонт телефонов, фитнес-студия). Защита от сбоев API и расчёт по актуальному курсу НБУ.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Разработчик: Захар • Кривой Рог • <a href="https://t.me/zahar_bots_dev" target="_blank">Telegram: @zahar_bots_dev</a> • <a href="https://t.me/kr_bots_dev" target="_blank">Портфолио</a>
+    </footer>
+  </div>
+</body>
+</html>
